@@ -43,3 +43,4 @@ backend/dental/  Django project (core app, API, seed migrations)
 - `.env` files, the local SQLite database and the Python virtualenv are not
   committed - see `backend/dental/.env.example`.
 - `frontend/dist` is a build artifact and is not committed.
+# dental
