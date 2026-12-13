@@ -1,0 +1,185 @@
+/* ==================================================
+   React-specific additions on top of the Dentia template
+   ================================================== */
+
+/* --- wow.js replacement ------------------------------------------------ */
+.wow {
+  visibility: hidden;
+}
+
+.wow.animated {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wow {
+    visibility: visible !important;
+    animation: none !important;
+  }
+}
+
+/* --- FAQ accordion ---------------------------------------------------- */
+.accordion-section-content {
+  display: block;
+  overflow: hidden;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  transition:
+    max-height 0.35s ease,
+    padding 0.35s ease,
+    margin 0.35s ease;
+}
+
+.accordion-section-content.open {
+  max-height: 500px;
+  padding-top: 15px;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+/* --- Testimonials carousel ------------------------------------------- */
+.testi-carousel {
+  overflow: hidden;
+  padding: 0;
+  margin: -5px 0 -15px;
+}
+
+.testi-track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.6s ease;
+}
+
+.testi-item {
+  flex-grow: 0;
+  flex-shrink: 0;
+  padding: 0 12.5px;
+}
+
+.testi-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+  margin: 0;
+}
+
+.testi-dots button {
+  width: 10px;
+  height: 10px;
+  margin: 5px 7px;
+  border-radius: 30px;
+  border: 0;
+  padding: 0;
+  background: #d6d6d6;
+  transition: background 0.2s ease;
+}
+
+.testi-dots button.active {
+  background: #869791;
+}
+
+/* --- Video lightbox --------------------------------------------------- */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 21000;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.video-modal iframe {
+  width: min(1000px, 100%);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+
+.video-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* --- Page loader fade ------------------------------------------------- */
+#de-loader {
+  transition: opacity 0.5s ease;
+}
+
+#de-loader.loader-hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Anchor navigation ------------------------------------------------ */
+html {
+  scroll-behavior: auto !important;
+}
+
+#contact {
+  scroll-margin-top: 90px;
+}
+
+/* --- Quote slider dots ------------------------------------------------ */
+.quote-dots {
+  display: flex;
+  margin-top: 20px;
+}
+
+.quote-dots button {
+  width: 10px;
+  height: 10px;
+  margin: 5px 7px 5px 0;
+  border-radius: 30px;
+  border: 0;
+  padding: 0;
+  background: #d6d6d6;
+  transition: background 0.2s ease;
+}
+
+.quote-dots button.active {
+  background: #869791;
+}
+
+/* --- Image lightbox --------------------------------------------------- */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 21000;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.image-lightbox img {
+  max-width: min(1100px, 100%);
+  max-height: 90vh;
+  border-radius: 12px;
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+  cursor: pointer;
+}

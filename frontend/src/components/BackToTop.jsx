@@ -1,0 +1,25 @@
+import { useEffect, useState } from 'react'
+
+export default function BackToTop() {
+  const [show, setShow] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 400)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <a
+      href="#"
+      id="back-to-top"
+      className={show ? 'show' : 'hide'}
+      aria-label="Back to top"
+      onClick={(e) => {
+        e.preventDefault()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }}
+    />
+  )
+}
