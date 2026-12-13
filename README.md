@@ -53,7 +53,21 @@ Steps:
 3. When prompted, fill in:
    - `CORS_ALLOWED_ORIGINS` (backend): the deployed frontend URL, e.g. `https://dentia-frontend.onrender.com`
    - `VITE_API_URL` (frontend): the deployed backend URL + `/api`, e.g. `https://dentia-backend.onrender.com/api`
+   - `ADMIN_USERNAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` (backend): your Django admin login
 4. Deploy. Migrations and static files are handled automatically.
+
+## Viewing the data (Django admin)
+
+Appointments, contact messages, services and clinic contact info are managed in
+the Django admin - no need to open the database.
+
+- **Local**: run the API, open http://localhost:8000/admin/ and log in with your
+  local superuser (`python manage.py createsuperuser` if you don't have one, or
+  `python manage.py changepassword admin` to reset the password).
+- **Render**: http://&lt;your-backend&gt;.onrender.com/admin/ - the `ADMIN_*`
+  environment variables create or update the superuser on every deploy
+  (`python manage.py ensure_superuser`). Change the password env var and redeploy
+  to rotate it.
 
 Environment reference: [`backend/dental/.env.example`](backend/dental/.env.example) and
 [`frontend/.env.example`](frontend/.env.example).

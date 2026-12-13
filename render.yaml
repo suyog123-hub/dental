@@ -15,7 +15,7 @@ services:
     plan: free
     rootDir: backend/dental
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: python manage.py migrate --noinput && gunicorn dental.wsgi:application --bind 0.0.0.0:$PORT
+    startCommand: python manage.py migrate --noinput && python manage.py ensure_superuser && gunicorn dental.wsgi:application --bind 0.0.0.0:$PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -28,6 +28,13 @@ services:
         value: ".onrender.com"
       - key: CSRF_TRUSTED_ORIGINS
         value: "https://*.onrender.com"
+      # Django admin login created/updated on every deploy.
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
       # Set this to the deployed frontend URL (no wildcards supported by CORS).
       - key: CORS_ALLOWED_ORIGINS
         sync: false
