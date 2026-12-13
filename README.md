@@ -44,3 +44,4 @@ backend/dental/  Django project (core app, API, seed migrations)
   committed - see `backend/dental/.env.example`.
 - `frontend/dist` is a build artifact and is not committed.
 # dental
+# dental
