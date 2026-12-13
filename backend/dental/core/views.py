@@ -1,4 +1,5 @@
 from rest_framework import generics
+from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -9,6 +10,12 @@ from .serializers import (
     ContactMessageSerializer,
     ServiceSerializer,
 )
+
+
+@api_view(['GET'])
+def health(request):
+    """Simple health check used by uptime monitors."""
+    return Response({'status': 'ok'})
 
 
 class ServiceListView(generics.ListAPIView):
