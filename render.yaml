@@ -16,7 +16,7 @@ services:
     rootDir: backend/dental
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate --noinput && gunicorn dental.wsgi:application --bind 0.0.0.0:$PORT
-    healthCheckPath: /api/services/
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.14.10
