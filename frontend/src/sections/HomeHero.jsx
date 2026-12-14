@@ -24,7 +24,7 @@ export default function Hero() {
             <div className="subtitle s2 mb-3 wow fadeInUp" data-wow-delay=".0s">
               Welcome to Dentia
             </div>
-            <h1 className="fs-150 fs-sm-10vw lh-1-1 wow fadeInUp" data-wow-delay=".2s">
+            <h1 className="fs-120 fs-sm-10vw lh-1-1 wow fadeInUp" data-wow-delay=".2s">
               Exceptional <span className="id-color">Dental</span> Care
             </h1>
             <div className="col-lg-6 offset-lg-2 wow fadeInUp" data-wow-delay=".4s">

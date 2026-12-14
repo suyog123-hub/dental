@@ -733,7 +733,8 @@ footer .social-icons a:hover {
 
 /* --- hero media (dental chair) ------------------------------------------ */
 .tooth-media {
-  width: 96%;
+  width: 122%;
+  margin-left: -11%;
 }
 
 .tooth-media-frame img {
