@@ -754,6 +754,8 @@ footer .social-icons a:hover {
   height: 100%;
   border: 0;
   background: transparent;
+  -webkit-mask-image: radial-gradient(closest-side, #000 64%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 64%, transparent 100%);
 }
 
 /* --- 3D tilt cards ------------------------------------------------------- */
