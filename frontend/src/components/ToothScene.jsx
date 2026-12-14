@@ -1,15 +1,8 @@
 import { useRef } from 'react'
 
-const chips = [
-  { cls: 'chip-1', icon: 'icofont-tooth' },
-  { cls: 'chip-2', icon: 'icofont-shield-alt' },
-  { cls: 'chip-3', icon: 'icofont-ui-calendar' },
-]
-
 /**
  * Decorative 3D scene used in the hero: a parallax-tilting dental chair
- * with a soft glow, an orbit disc, a rotating ring, a shine sweep,
- * twinkles and floating glass badges with dental icons.
+ * with a soft glow, a shine of twinkles and a floating motion.
  */
 export default function ToothScene() {
   const sceneRef = useRef(null)
@@ -38,8 +31,6 @@ export default function ToothScene() {
       aria-hidden="true"
     >
       <div className="tooth-glow" />
-      <div className="tooth-disc" />
-      <div className="tooth-ring" />
       <div className="tooth-float tooth-media">
         <div className="tooth-tilt">
           <div className="tooth-media-frame">
@@ -50,13 +41,6 @@ export default function ToothScene() {
       <span className="tooth-sparkle sp1">&#10022;</span>
       <span className="tooth-sparkle sp2">&#10022;</span>
       <span className="tooth-sparkle sp3">&#10022;</span>
-      {chips.map((chip) => (
-        <div className={`tooth-chip ${chip.cls}`} key={chip.cls}>
-          <div className="tooth-chip-inner">
-            <i className={chip.icon} />
-          </div>
-        </div>
-      ))}
     </div>
   )
 }
