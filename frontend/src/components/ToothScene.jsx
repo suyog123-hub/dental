@@ -43,8 +43,7 @@ export default function ToothScene() {
       <div className="tooth-float tooth-media">
         <div className="tooth-tilt">
           <div className="tooth-media-frame">
-            <img src="/images/3d/dental-chair.jpeg" alt="" loading="lazy" />
-            <span className="tooth-media-shine" />
+            <img src="/images/3d/dental-chair.png" alt="" loading="lazy" />
           </div>
         </div>
       </div>

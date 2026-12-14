@@ -725,7 +725,6 @@ footer .social-icons a:hover {
   .tooth-ring,
   .tooth-float,
   .tooth-shine,
-  .tooth-media-shine,
   .tooth-sparkle,
   .tooth-chip-inner {
     animation: none !important;
@@ -734,51 +733,14 @@ footer .social-icons a:hover {
 
 /* --- hero media (dental chair) ------------------------------------------ */
 .tooth-media {
-  width: 90%;
-}
-
-.tooth-media-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  background: #0b1220;
-  box-shadow: 0 30px 60px rgba(16, 36, 75, 0.22);
+  width: 96%;
 }
 
 .tooth-media-frame img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.tooth-media-shine {
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: 0;
-  width: 34%;
-  pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.5) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: skewX(-14deg) translateX(-160%);
-  animation: tooth-media-shine 5s ease-in-out infinite;
-}
-
-@keyframes tooth-media-shine {
-  0%,
-  15% {
-    transform: skewX(-14deg) translateX(-160%);
-  }
-  45%,
-  100% {
-    transform: skewX(-14deg) translateX(430%);
-  }
+  height: auto;
+  filter: drop-shadow(0 28px 36px rgba(16, 36, 75, 0.16));
 }
 
 /* --- 3D tilt cards ------------------------------------------------------- */
