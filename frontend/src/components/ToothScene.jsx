@@ -1,16 +1,16 @@
 import { useEffect, useRef } from 'react'
 
-const MIN_ZOOM = 1
-const MAX_ZOOM = 2.2
-const MAX_ROT_X = 32
-const MAX_ROT_Y = 45
+const MIN_ZOOM = 0.6
+const MAX_ZOOM = 2.6
+const MAX_PITCH = 80
+const HOME = { x: -6, y: 26, zoom: 1 }
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
 
 /**
  * Decorative 3D scene used in the hero. The dental chair cutout behaves
- * like a 3D viewer: drag to orbit it, scroll to zoom (double-click resets).
- * A soft glow, a floating motion and twinkles complete the scene.
+ * like a 3D viewer: drag to orbit it freely (with inertia), scroll to zoom,
+ * right-drag / shift-drag to pan and double-click to reset.
  */
 export default function ToothScene() {
   const sceneRef = useRef(null)
@@ -22,31 +22,56 @@ export default function ToothScene() {
     if (!scene || !tilt) return undefined
 
     const state = {
-      rotX: 0,
-      rotY: 0,
-      targetX: 0,
-      targetY: 0,
-      zoom: 1,
-      targetZoom: 1,
+      x: HOME.x,
+      y: HOME.y,
+      tx: HOME.x,
+      ty: HOME.y,
+      zoom: HOME.zoom,
+      tZoom: HOME.zoom,
+      px: 0,
+      py: 0,
+      tpx: 0,
+      tpy: 0,
+      vx: 0,
+      vy: 0,
       drag: null,
+      idle: 0,
       raf: 0,
     }
 
     const render = () => {
-      state.rotX += (state.targetX - state.rotX) * 0.14
-      state.rotY += (state.targetY - state.rotY) * 0.14
-      state.zoom += (state.targetZoom - state.zoom) * 0.14
+      // inertia keeps the chair spinning after the drag is released
+      if (!state.drag && (Math.abs(state.vx) > 0.01 || Math.abs(state.vy) > 0.01)) {
+        state.ty += state.vy
+        state.tx = clamp(state.tx + state.vx, -MAX_PITCH, MAX_PITCH)
+        state.vx *= 0.94
+        state.vy *= 0.94
+      }
+      // slow auto-rotate when nobody is interacting, like the viewer's autospin
+      if (!state.drag && state.idle > 120) state.ty += 0.08
+      state.idle += 1
+
+      state.x += (state.tx - state.x) * 0.16
+      state.y += (state.ty - state.y) * 0.16
+      state.zoom += (state.tZoom - state.zoom) * 0.16
+      state.px += (state.tpx - state.px) * 0.16
+      state.py += (state.tpy - state.py) * 0.16
+
       tilt.style.transform =
-        `rotateX(${state.rotX.toFixed(2)}deg) ` +
-        `rotateY(${state.rotY.toFixed(2)}deg) ` +
+        `translate3d(${state.px.toFixed(1)}px, ${state.py.toFixed(1)}px, 0) ` +
+        `rotateX(${state.x.toFixed(2)}deg) rotateY(${state.y.toFixed(2)}deg) ` +
         `scale(${state.zoom.toFixed(3)})`
+
       state.raf = requestAnimationFrame(render)
     }
     state.raf = requestAnimationFrame(render)
 
     const onPointerDown = (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return
-      state.drag = { x: e.clientX, y: e.clientY }
+      if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return
+      state.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }
+      state.vx = 0
+      state.vy = 0
+      state.idle = 0
       scene.classList.add('is-dragging')
       scene.setPointerCapture?.(e.pointerId)
     }
@@ -55,9 +80,18 @@ export default function ToothScene() {
       if (!state.drag) return
       const dx = e.clientX - state.drag.x
       const dy = e.clientY - state.drag.y
-      state.drag = { x: e.clientX, y: e.clientY }
-      state.targetY = clamp(state.targetY + dx * 0.45, -MAX_ROT_Y, MAX_ROT_Y)
-      state.targetX = clamp(state.targetX - dy * 0.45, -MAX_ROT_X, MAX_ROT_X)
+      state.drag.x = e.clientX
+      state.drag.y = e.clientY
+      state.idle = 0
+      if (state.drag.pan) {
+        state.tpx += dx
+        state.tpy += dy
+      } else {
+        state.ty += dx * 0.55
+        state.tx = clamp(state.tx - dy * 0.45, -MAX_PITCH, MAX_PITCH)
+        state.vy = dx * 0.55
+        state.vx = -dy * 0.45
+      }
     }
 
     const endDrag = () => {
@@ -68,15 +102,22 @@ export default function ToothScene() {
 
     const onWheel = (e) => {
       e.preventDefault()
-      const factor = Math.exp(-e.deltaY * 0.0012)
-      state.targetZoom = clamp(state.targetZoom * factor, MIN_ZOOM, MAX_ZOOM)
+      state.idle = 0
+      const factor = Math.exp(-e.deltaY * 0.0015)
+      state.tZoom = clamp(state.tZoom * factor, MIN_ZOOM, MAX_ZOOM)
     }
 
     const onDoubleClick = () => {
-      state.targetX = 0
-      state.targetY = 0
-      state.targetZoom = 1
+      state.tx = HOME.x
+      state.ty = HOME.y
+      state.tZoom = HOME.zoom
+      state.tpx = 0
+      state.tpy = 0
+      state.vx = 0
+      state.vy = 0
     }
+
+    const onContextMenu = (e) => e.preventDefault()
 
     scene.addEventListener('pointerdown', onPointerDown)
     scene.addEventListener('pointermove', onPointerMove)
@@ -84,6 +125,7 @@ export default function ToothScene() {
     scene.addEventListener('pointercancel', endDrag)
     scene.addEventListener('wheel', onWheel, { passive: false })
     scene.addEventListener('dblclick', onDoubleClick)
+    scene.addEventListener('contextmenu', onContextMenu)
 
     return () => {
       cancelAnimationFrame(state.raf)
@@ -93,6 +135,7 @@ export default function ToothScene() {
       scene.removeEventListener('pointercancel', endDrag)
       scene.removeEventListener('wheel', onWheel)
       scene.removeEventListener('dblclick', onDoubleClick)
+      scene.removeEventListener('contextmenu', onContextMenu)
     }
   }, [])
 
@@ -107,6 +150,7 @@ export default function ToothScene() {
               alt=""
               loading="lazy"
               draggable={false}
+              onDragStart={(e) => e.preventDefault()}
             />
           </div>
         </div>
