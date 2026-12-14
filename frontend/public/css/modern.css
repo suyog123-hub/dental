@@ -725,9 +725,59 @@ footer .social-icons a:hover {
   .tooth-ring,
   .tooth-float,
   .tooth-shine,
+  .tooth-media-shine,
   .tooth-sparkle,
   .tooth-chip-inner {
     animation: none !important;
+  }
+}
+
+/* --- hero media (dental chair) ------------------------------------------ */
+.tooth-media {
+  width: 90%;
+}
+
+.tooth-media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: #0b1220;
+  box-shadow: 0 30px 60px rgba(16, 36, 75, 0.22);
+}
+
+.tooth-media-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tooth-media-shine {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-14deg) translateX(-160%);
+  animation: tooth-media-shine 5s ease-in-out infinite;
+}
+
+@keyframes tooth-media-shine {
+  0%,
+  15% {
+    transform: skewX(-14deg) translateX(-160%);
+  }
+  45%,
+  100% {
+    transform: skewX(-14deg) translateX(430%);
   }
 }
 
@@ -753,39 +803,4 @@ footer .social-icons a:hover {
 /* --- ratings -------------------------------------------------------------- */
 .d-stars {
   color: #f5b942;
-}
-
-/* --- 3D clinic model (Sketchfab embed) ------------------------------------- */
-.clinic-3d-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--modern-radius);
-  background: #0b1220;
-  box-shadow: var(--modern-shadow-lg);
-  aspect-ratio: 16 / 9;
-}
-
-.clinic-3d-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.clinic-3d-caption {
-  margin: 14px 0 0;
-  color: #8a9bb0;
-  font-size: 13px;
-  text-align: right;
-}
-
-@media (max-width: 767px) {
-  .clinic-3d-frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .clinic-3d-caption {
-    text-align: center;
-  }
 }
