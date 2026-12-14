@@ -754,3 +754,38 @@ footer .social-icons a:hover {
 .d-stars {
   color: #f5b942;
 }
+
+/* --- 3D clinic model (Sketchfab embed) ------------------------------------- */
+.clinic-3d-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--modern-radius);
+  background: #0b1220;
+  box-shadow: var(--modern-shadow-lg);
+  aspect-ratio: 16 / 9;
+}
+
+.clinic-3d-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.clinic-3d-caption {
+  margin: 14px 0 0;
+  color: #8a9bb0;
+  font-size: 13px;
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .clinic-3d-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .clinic-3d-caption {
+    text-align: center;
+  }
+}
