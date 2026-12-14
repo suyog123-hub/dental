@@ -739,6 +739,7 @@ footer .social-icons a:hover {
 /* --- hero 3D chair viewer ------------------------------------------------ */
 .chair-viewer {
   width: 100%;
+  transform: translateY(40px);
 }
 
 .chair-viewer-frame {
@@ -773,11 +774,11 @@ footer .social-icons a:hover {
   transform-origin: left center;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0, #000 32%, #000 68%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 30%, #000 70%, transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 20%, #000 70%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to right, transparent 0, #000 32%, #000 68%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 30%, #000 70%, transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 20%, #000 70%, transparent 100%);
   mask-composite: intersect;
 }
 
