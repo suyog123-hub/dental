@@ -508,8 +508,14 @@ footer .social-icons a:hover {
   align-items: center;
   justify-content: center;
   perspective: 1000px;
-  --px: 0;
-  --py: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tooth-scene.is-dragging {
+  cursor: grabbing;
 }
 
 .tooth-glow {
@@ -555,9 +561,8 @@ footer .social-icons a:hover {
 }
 
 .tooth-tilt {
-  transform: rotateX(calc(var(--py) * -12deg)) rotateY(calc(var(--px) * 14deg));
-  transition: transform 0.25s ease-out;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .tooth-disc {
