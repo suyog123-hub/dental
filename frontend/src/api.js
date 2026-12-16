@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
+const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD
+    ? 'https://dentalbackend-8rbt.onrender.com/api'
+    : 'http://localhost:8000/api')
 
 function formatErrors(data) {
   if (!data || typeof data !== 'object') return null
